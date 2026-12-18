@@ -1,0 +1,28 @@
+{
+  "activity": [
+    { "text": "I'll start with the handoff notes to learn the conventions, then find where the API base URL is configured. ", "wait": 400 },
+    { "tool": "Read", "input": { "file_path": "HANDOFF.md" }, "output": "# Handoff: moving this project to another machine\n… (conventions, decisions, deploy) …" },
+    { "tool": "Grep", "input": { "pattern": "VITE_API_BASE_URL" }, "output": "Found 3 files\nsrc/config.ts\n.env.example\nREADME.md" },
+    { "tool": "Read", "input": { "file_path": "src/config.ts" }, "output": "const env = import.meta.env\n\nexport const config = {\n  /** The backend API … */\n  apiBaseUrl: …" },
+    { "text": "The fallback to localhost:3000 is not explained where it's defined. A one-line comment is enough; no behaviour changes. ", "wait": 500 }
+  ],
+  "output": {
+    "decision": "ready",
+    "title": "Explain the API address fallback in the frontend config",
+    "summary": "Practice requirement: add a short note in the frontend's configuration explaining that the app talks to a local API when no address is configured. Nothing changes for users; it exercises the whole line safely.",
+    "userStories": ["As a developer opening src/config.ts, I can see why the app falls back to a local API address."],
+    "acceptanceCriteria": [
+      { "id": "AC1", "text": "src/config.ts explains, in one comment above the config object, that the API address falls back to the local backend when VITE_API_BASE_URL is not set." },
+      { "id": "AC2", "text": "The app behaves exactly as before: the frontend lint and build pass." }
+    ],
+    "changes": [{ "file": "src/config.ts", "area": "frontend", "change": "Add a one-line comment above `export const config`." }],
+    "plan": ["Add the comment above the config object", "Run npm run lint and npm run build"],
+    "testPlan": ["No new tests: the change is a comment. Lint and build must pass."],
+    "risks": [{ "risk": "None for users: comment only.", "mitigation": "The build proves nothing else changed." }],
+    "outOfScope": ["Changing how the API address is chosen"],
+    "questions": [],
+    "newDependencies": [],
+    "size": "S",
+    "deploys": ["frontend"]
+  }
+}

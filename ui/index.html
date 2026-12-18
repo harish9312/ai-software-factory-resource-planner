@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource Planner factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><div><b>Software factory</b><small id="productName">Resource Planner</small></div></div>
+  <div class="chips" id="envChips"></div>
+  <div class="prod" id="prodChip" title="Production health, checked every minute"></div>
+  <label class="toggle" title="Automatic: ships as soon as QA passes. Hold: waits for someone to press Deploy.">
+    <span>Deploy</span>
+    <select id="deployMode"><option value="auto">automatically</option><option value="hold">on a click</option></select>
+  </label>
+  <button class="btn primary" id="newReq" type="button">+ New requirement</button>
+</header>
+
+<div class="app" id="app">
+  <aside class="board" aria-label="Requirements">
+    <div class="lanes" id="lanes"></div>
+    <div id="board"></div>
+  </aside>
+
+  <main class="detail" id="detail"></main>
+
+  <aside class="feed" aria-label="Live activity">
+    <div class="feedhead"><h2>Live activity</h2><label class="follow"><input type="checkbox" id="followFeed" checked> follow</label></div>
+    <ol id="feed"></ol>
+  </aside>
+</div>
+
+<div class="overlay" id="setup" hidden>
+  <section class="sheet" role="dialog" aria-labelledby="setupTitle">
+    <h2 id="setupTitle">Set up the factory on this machine</h2>
+    <p>The factory works on this computer: it reads your Resource Planner folder, uses your Claude Code login to analyze and build, and your git login to ship. Where is the repository?</p>
+    <label class="field" for="repoPath">Repository folder</label>
+    <div class="row"><input id="repoPath" placeholder="~/code/resource-planner" spellcheck="false"><button class="btn" id="checkRepo" type="button">Check</button></div>
+    <ul class="doctor" id="doctor"></ul>
+    <div class="row end"><span class="hint" id="setupHint"></span><button class="btn primary" id="saveRepo" type="button" disabled>Save and open the factory</button></div>
+  </section>
+</div>
+
+<div class="overlay" id="composer" hidden>
+  <form class="sheet wide" id="composeForm" role="dialog" aria-labelledby="composeTitle">
+    <h2 id="composeTitle">New requirement</h2>
+    <p>Describe what you need in your own words. The analyst reads the code and comes back with a specification for you to approve. Nothing is built before you approve it.</p>
+    <label class="field" for="reqTitle">Title</label>
+    <input id="reqTitle" maxlength="140" placeholder="e.g. Let admins export the Overtime page to CSV" required>
+    <label class="field" for="reqText">What do you need, and why?</label>
+    <textarea id="reqText" rows="9" required placeholder="Who needs it, what they should be able to do, and anything that must not change. For example: Project admins need to download the overtime requests of their project for a month as CSV, with the same columns as the table. Viewers must not see the button."></textarea>
+    <div class="modes">
+      <label><input type="radio" name="mode" value="real" checked><span><b>Real</b><small>Claude analyzes and builds it. After your approval it ships to production. About $1–10 per requirement.</small></span></label>
+      <label><input type="radio" name="mode" value="practice"><span><b>Practice</b><small>Canned answers and a pretend deploy: see the whole line for free. Nothing is pushed.</small></span></label>
+    </div>
+    <div class="row end"><span class="hint err" id="composeErr"></span><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Send to the analyst</button></div>
+  </form>
+</div>
+
+<div class="overlay" id="confirm" hidden>
+  <section class="sheet" role="alertdialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="row end"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" id="confirmGo" type="button"></button></div>
+  </section>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

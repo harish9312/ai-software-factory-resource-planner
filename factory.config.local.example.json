@@ -1,0 +1,9 @@
+{
+  "product": {
+    "releaseBranch": "the branch whose pushes deploy production, e.g. main",
+    "production": {
+      "frontend": "https://your-frontend.example.com",
+      "api": "https://your-api.example.com"
+    }
+  }
+}

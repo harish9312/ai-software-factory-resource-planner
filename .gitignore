@@ -1,0 +1,8 @@
+node_modules
+.DS_Store
+# Everything the factory produces on this machine: requirements, logs, workspaces.
+data/
+# This machine's settings (the repository folder, deploy mode).
+.factory/
+# This deployment's release branch and production URLs (see factory.config.local.example.json).
+factory.config.local.json

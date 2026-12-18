@@ -1,0 +1,19 @@
+{
+  "activity": [
+    { "tool": "Bash", "input": { "command": "git diff HEAD~1 HEAD", "description": "Read the change" }, "output": "+// Without VITE_API_BASE_URL the app talks to the local backend (npm run start:dev in backend/).\n export const config = {" },
+    { "tool": "Read", "input": { "file_path": "src/config.ts" }, "output": "…" },
+    { "text": "Comment only, placed where it belongs; the build and lint passed. " }
+  ],
+  "output": {
+    "verdict": "pass",
+    "score": 9,
+    "summary": "Exactly what the spec asks: one accurate comment, no behaviour change.",
+    "criteria": [
+      { "id": "AC1", "met": true, "evidence": "src/config.ts: the comment directly above `export const config` explains the fallback." },
+      { "id": "AC2", "met": true, "evidence": "Only a comment was added; the factory's frontend lint and build passed." }
+    ],
+    "blockers": [],
+    "notes": ["Practice run: canned QA verdict."],
+    "releaseNotes": "No visible change for users. The frontend configuration now explains where the app sends API calls when no address is configured."
+  }
+}

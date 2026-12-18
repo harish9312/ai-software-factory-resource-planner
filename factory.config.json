@@ -1,0 +1,38 @@
+{
+  "product": {
+    "name": "Resource Planner",
+    "releaseBranch": "main",
+    "deployWorkflow": "deploy-vercel.yml",
+    "production": {
+      "frontend": "https://your-frontend.example.com",
+      "api": "https://your-api.example.com",
+      "apiHealth": "/api/health"
+    },
+    "protectedPaths": [".github/", "vendor/", ".vercel/", ".env"]
+  },
+  "checks": [
+    {
+      "target": "frontend",
+      "dir": ".",
+      "install": "npm ci --no-audit --no-fund",
+      "commands": ["npm run lint", "npm run build"]
+    },
+    {
+      "target": "api",
+      "dir": "backend",
+      "install": "npm ci --no-audit --no-fund",
+      "commands": ["npm run typecheck", "npm run lint", "npm run build", "npx jest", "npm run test:e2e"]
+    }
+  ],
+  "ai": {
+    "model": "claude-opus-5-5",
+    "effort": { "analyst": "high", "developer": "high", "qa": "high" },
+    "budgetUsd": { "analyst": 3, "developer": 25, "qa": 5 }
+  },
+  "line": {
+    "maxReworkLoops": 2,
+    "minQaScore": 7,
+    "deploy": "auto"
+  },
+  "server": { "port": 4400 }
+}
